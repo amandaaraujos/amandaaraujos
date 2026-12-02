@@ -324,59 +324,98 @@ a {
    MÉTRICAS
 ======================================== */
 
-.metrics-grid {
-
+.metrics-experiences {
     display: grid;
-
-    grid-template-columns:
-        repeat(auto-fit, minmax(220px,1fr));
-
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
 }
 
-.metric-card {
-
-    background: white;
-
-    padding: 30px;
-
-    border-radius: var(--radius-md);
-
+.metrics-group {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background: var(--surface);
     border: 1px solid var(--border);
-
-    text-align: center;
-
-    transition: .3s;
-
+    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
 }
 
-.metric-card:hover {
+.metrics-heading h4 {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+}
 
-    transform: translateY(-8px);
+.metrics-heading p {
+    font-size: .95rem;
+}
 
-    box-shadow: var(--shadow-lg);
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 16px;
+    flex: 1;
+}
+
+.metrics-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.metrics-group-current .metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.metric-card {
+    min-width: 0;
+    background: white;
+    padding: 20px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .metric-number {
-
-    font-size: 2.8rem;
-
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    line-height: 1.2;
     font-weight: 800;
+    color: var(--primary-dark);
+}
 
-    background: linear-gradient(
-        135deg,
-        var(--primary),
-        var(--accent)
-    );
+/* Tons mais escuros mantêm o gradiente com contraste sobre branco. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .metric-number {
+        background: linear-gradient(135deg, var(--primary-dark), #c2410c);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
 
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+@media (forced-colors: active) {
+    .metric-number {
+        background: none;
+        -webkit-text-fill-color: currentColor;
+    }
 }
 
 .metric-label {
+    margin-top: 8px;
+    font-weight: 600;
+    line-height: 1.45;
+}
 
-    margin-top: 12px;
+.metric-detail {
+    margin-top: 6px;
+    font-size: .9rem;
+    line-height: 1.5;
 }
 
 /* ========================================
@@ -619,6 +658,14 @@ a {
 
 @media (max-width: 900px) {
 
+    .metrics-experiences {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .metrics-grid {
+        grid-auto-rows: auto;
+    }
+
     .header .container {
 
         flex-direction: column;
@@ -646,6 +693,14 @@ a {
 }
 
 @media (max-width: 600px) {
+
+    .metrics-group {
+        padding: 16px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
 
     .hero-actions {
 
